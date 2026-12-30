@@ -105,7 +105,7 @@ def build_env(kernel_dir):
 KERNELSU_SETUP = "https://raw.githubusercontent.com/KernelSU-Next/KernelSU-Next/next/kernel/setup.sh"
 # KSU itself and its other features default to y once the Kconfig is in
 # place; only the branch-link hack has to be enabled explicitly.
-KERNELSU_CONFIG = ("CONFIG_KSU_HACK_ARM64_BRANCH_LINK=y",)
+KERNELSU_CONFIG = ("CONFIG_KSU_MANUAL_HOOK=y",)
 
 
 def integrate_kernelsu(kernel_dir, env=None):
@@ -206,7 +206,7 @@ def main():
     required = ["CONFIG_KALLSYMS_ALL=y", "CONFIG_MODVERSIONS=y",
                 'CONFIG_SYSTEM_TRUSTED_KEYS="certs/stock-trusted.pem"']
     if args.kernelsu:
-        required += ["CONFIG_KSU=y", "CONFIG_KSU_HACK_ARM64_BRANCH_LINK=y"]
+        required += ["CONFIG_KSU=y", "CONFIG_KSU_MANUAL_HOOK=y"]
     for option in required:
         if option not in lines:
             raise RuntimeError("Kconfig dropped required option: " + option)
