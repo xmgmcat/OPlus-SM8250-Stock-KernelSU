@@ -101,11 +101,10 @@ def build_env(kernel_dir):
     return env, features
 
 
-# 原 backslashxx 仓库已失效，改用 KernelSU-Next 的 legacy 分支（非 GKI / 4.19 专用）
-KERNELSU_SETUP = "https://raw.githubusercontent.com/KernelSU-Next/KernelSU-Next/next/kernel/setup.sh"
+curl -LSs "https://git.zako.shirkneko.top:20004/shirkneko/SukiSU/raw/branch/main/kernel/setup.sh" | bash -s builtin-new
 # KSU itself and its other features default to y once the Kconfig is in
 # place; only the branch-link hack has to be enabled explicitly.
-KERNELSU_CONFIG = ("CONFIG_KSU_MANUAL_HOOK=y",)
+KERNELSU_CONFIG = ()
 
 
 def integrate_kernelsu(kernel_dir, env=None):
@@ -206,7 +205,7 @@ def main():
     required = ["CONFIG_KALLSYMS_ALL=y", "CONFIG_MODVERSIONS=y",
                 'CONFIG_SYSTEM_TRUSTED_KEYS="certs/stock-trusted.pem"']
     if args.kernelsu:
-        required += ["CONFIG_KSU=y", "CONFIG_KSU_MANUAL_HOOK=y"]
+        required += ["CONFIG_KSU=y"]
     for option in required:
         if option not in lines:
             raise RuntimeError("Kconfig dropped required option: " + option)
