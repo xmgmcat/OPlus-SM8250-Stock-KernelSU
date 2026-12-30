@@ -116,8 +116,8 @@ def integrate_kernelsu(kernel_dir, env=None):
     if not (kernel_dir / "drivers" / "kernelsu").exists():
         raise RuntimeError("KernelSU setup did not create drivers/kernelsu")
     commit = subprocess.check_output(
-        ["git", "-C", str(kernel_dir / "KernelSU"), "rev-parse", "HEAD"],
-        text=True).strip()
+    ["git", "-C", str(kernel_dir / "KernelSU-Next"), "rev-parse", "HEAD"],
+    text=True).strip()
     log("KernelSU-Next integrated: %s (%s)" % (commit[:12], "legacy"))
     return {"repository": "KernelSU-Next/KernelSU-Next", "ref": "legacy", "commit": commit,
             "setup_script": KERNELSU_SETUP, "config": list(KERNELSU_CONFIG)}
