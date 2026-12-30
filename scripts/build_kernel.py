@@ -101,24 +101,25 @@ def build_env(kernel_dir):
     return env, features
 
 
-KERNELSU_SETUP = "https://raw.githubusercontent.com/backslashxx/KernelSU/master/kernel/setup.sh"
+# 原 backslashxx 仓库已失效，改用 KernelSU-Next 的 legacy 分支（非 GKI / 4.19 专用）
+KERNELSU_SETUP = "https://raw.githubusercontent.com/KernelSU-Next/KernelSU-Next/next/kernel/setup.sh"
 # KSU itself and its other features default to y once the Kconfig is in
 # place; only the branch-link hack has to be enabled explicitly.
 KERNELSU_CONFIG = ("CONFIG_KSU_HACK_ARM64_BRANCH_LINK=y",)
 
 
 def integrate_kernelsu(kernel_dir, env=None):
-    """Clone backslashxx/KernelSU into the tree with its own setup script."""
+    """Clone KernelSU-Next (legacy branch) into the tree with its own setup script."""
     run("bash", "-c",
-        "set -o pipefail; curl -fLSs %s | bash -s master" % KERNELSU_SETUP,
+        "set -o pipefail; curl -fLSs %s | bash -s legacy" % KERNELSU_SETUP,
         cwd=kernel_dir, env=env)
     if not (kernel_dir / "drivers" / "kernelsu").exists():
         raise RuntimeError("KernelSU setup did not create drivers/kernelsu")
     commit = subprocess.check_output(
         ["git", "-C", str(kernel_dir / "KernelSU"), "rev-parse", "HEAD"],
         text=True).strip()
-    log("KernelSU integrated: %s (%s)" % (commit[:12], "master"))
-    return {"repository": "backslashxx/KernelSU", "ref": "master", "commit": commit,
+    log("KernelSU-Next integrated: %s (%s)" % (commit[:12], "legacy"))
+    return {"repository": "KernelSU-Next/KernelSU-Next", "ref": "legacy", "commit": commit,
             "setup_script": KERNELSU_SETUP, "config": list(KERNELSU_CONFIG)}
 
 
